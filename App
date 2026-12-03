@@ -1,287 +1,90 @@
 
-* {
-  box-sizing: border-box;
+import React from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useLocation
+} from "react-router-dom";
+
+import { useSelector } from "react-redux";
+import AboutUs from "./AboutUs";
+import ProductList from "./ProductList";
+import CartItem from "./CartItem";
+
+function Navbar() {
+  const cartItems = useSelector(
+    (state) => state.cart.cartItems
+  );
+
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  return (
+    <nav className="navbar">
+      <h2>🌿 Paradise Nursery</h2>
+
+      <div className="nav-links">
+        <Link to="/">Home</Link>
+        <Link to="/plants">Plants</Link>
+        <Link to="/cart" className="cart-link">
+          🛒 Cart ({cartCount})
+        </Link>
+      </div>
+    </nav>
+  );
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f5f8f2;
-  color: #263b2a;
+function Home() {
+  return (
+    <>
+      <section className="landing-page">
+        <div className="landing-content">
+          <h1>Paradise Nursery</h1>
+
+          <p>
+            Bring Nature Home. Discover beautiful
+            houseplants and transform your space
+            into a green paradise.
+          </p>
+
+          <Link to="/plants" className="get-started">
+            Get Started
+          </Link>
+        </div>
+      </section>
+
+      <AboutUs />
+    </>
+  );
 }
 
-a {
-  text-decoration: none;
+function AppContent() {
+  const location = useLocation();
+
+  return (
+    <>
+      {location.pathname !== "/" && <Navbar />}
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/plants" element={<ProductList />} />
+        <Route path="/cart" element={<CartItem />} />
+      </Routes>
+    </>
+  );
 }
 
-button {
-  cursor: pointer;
-  font-family: inherit;
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
 }
 
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #244b35;
-  padding: 18px 5%;
-  color: white;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.navbar h2 {
-  margin: 0;
-}
-
-.nav-links {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-}
-
-.nav-links a {
-  color: white;
-  font-weight: bold;
-}
-
-.nav-links a:hover {
-  color: #c6e6a6;
-}
-
-.cart-link {
-  background: #e0efcf;
-  color: #244b35 !important;
-  padding: 10px 15px;
-  border-radius: 8px;
-}
-
-.landing-page {
-  min-height: 85vh;
-  background-image:
-    linear-gradient(
-      rgba(0, 0, 0, 0.45),
-      rgba(0, 0, 0, 0.45)
-    ),
-    url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1800");
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: white;
-  padding: 40px 20px;
-}
-
-.landing-content {
-  max-width: 750px;
-}
-
-.landing-content h1 {
-  font-size: 55px;
-  margin-bottom: 15px;
-}
-
-.landing-content p {
-  font-size: 21px;
-  line-height: 1.6;
-}
-
-.get-started {
-  display: inline-block;
-  background: #d8edbd;
-  color: #244b35;
-  padding: 15px 30px;
-  border-radius: 8px;
-  font-weight: bold;
-  margin-top: 20px;
-  border: none;
-}
-
-.get-started:hover {
-  background: white;
-}
-
-.about-section {
-  max-width: 900px;
-  margin: 50px auto;
-  padding: 30px;
-  line-height: 1.8;
-  background: white;
-  border-radius: 12px;
-}
-
-.about-section h2 {
-  color: #244b35;
-}
-
-.page-container {
-  padding: 35px 5%;
-}
-
-.page-title {
-  text-align: center;
-  color: #244b35;
-  margin-bottom: 35px;
-}
-
-.category-section {
-  margin-bottom: 50px;
-}
-
-.category-section h2 {
-  color: #315d3b;
-  border-bottom: 2px solid #c6dfb5;
-  padding-bottom: 10px;
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-  margin-top: 25px;
-}
-
-.product-card {
-  background: white;
-  border-radius: 12px;
-  padding: 18px;
-  text-align: center;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-  transition: transform 0.2s;
-}
-
-.product-card:hover {
-  transform: translateY(-5px);
-}
-
-.product-card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.product-card h3 {
-  color: #244b35;
-}
-
-.price {
-  font-weight: bold;
-  font-size: 19px;
-  color: #477b43;
-}
-
-.add-button,
-.quantity-button,
-.delete-button,
-.checkout-button,
-.continue-button {
-  border: none;
-  border-radius: 6px;
-  padding: 10px 16px;
-  margin: 5px;
-  font-weight: bold;
-}
-
-.add-button {
-  background: #315d3b;
-  color: white;
-}
-
-.add-button:disabled {
-  background: #a7b5a5;
-  cursor: not-allowed;
-}
-
-.quantity-button {
-  background: #dcebd3;
-  color: #244b35;
-  min-width: 35px;
-}
-
-.delete-button {
-  background: #f5dada;
-  color: #922f2f;
-}
-
-.cart-container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 35px 20px;
-}
-
-.cart-item {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  background: white;
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-  flex-wrap: wrap;
-}
-
-.cart-item img {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.cart-details {
-  flex: 1;
-}
-
-.cart-summary {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  margin-top: 30px;
-  text-align: right;
-}
-
-.checkout-button {
-  background: #315d3b;
-  color: white;
-  padding: 13px 22px;
-}
-
-.continue-button {
-  background: #dcebd3;
-  color: #244b35;
-  padding: 13px 22px;
-}
-
-.empty-cart {
-  text-align: center;
-  padding: 60px 20px;
-}
-
-@media (max-width: 600px) {
-  .navbar {
-    flex-direction: column;
-  }
-
-  .nav-links {
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .landing-content h1 {
-    font-size: 36px;
-  }
-
-  .cart-item {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .cart-summary {
-    text-align: center;
-  }
-}
+export default App;
 
