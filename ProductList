@@ -1,0 +1,204 @@
+
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { addItem } from "./CartSlice";
+
+const plants = [
+  {
+    id: 1,
+    name: "Snake Plant",
+    category: "Air Purifying Plants",
+    price: 24.99,
+    image: "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=500"
+  },
+  {
+    id: 2,
+    name: "Peace Lily",
+    category: "Air Purifying Plants",
+    price: 29.99,
+    image: "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=500"
+  },
+  {
+    id: 3,
+    name: "Spider Plant",
+    category: "Air Purifying Plants",
+    price: 19.99,
+    image: "https://images.unsplash.com/photo-1572688484438-313a6e50c333?w=500"
+  },
+  {
+    id: 4,
+    name: "Areca Palm",
+    category: "Air Purifying Plants",
+    price: 34.99,
+    image: "https://images.unsplash.com/photo-1512428813834-c702c7702b78?w=500"
+  },
+  {
+    id: 5,
+    name: "Boston Fern",
+    category: "Air Purifying Plants",
+    price: 22.99,
+    image: "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=500"
+  },
+  {
+    id: 6,
+    name: "Rubber Plant",
+    category: "Air Purifying Plants",
+    price: 39.99,
+    image: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=500"
+  },
+  {
+    id: 7,
+    name: "Monstera Deliciosa",
+    category: "Tropical Plants",
+    price: 45.99,
+    image: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?w=500"
+  },
+  {
+    id: 8,
+    name: "Bird of Paradise",
+    category: "Tropical Plants",
+    price: 59.99,
+    image: "https://images.unsplash.com/photo-1597055181300-a8e8c7f7c1b7?w=500"
+  },
+  {
+    id: 9,
+    name: "Calathea",
+    category: "Tropical Plants",
+    price: 32.99,
+    image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=500"
+  },
+  {
+    id: 10,
+    name: "Philodendron",
+    category: "Tropical Plants",
+    price: 27.99,
+    image: "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=500"
+  },
+  {
+    id: 11,
+    name: "Alocasia",
+    category: "Tropical Plants",
+    price: 42.99,
+    image: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=500"
+  },
+  {
+    id: 12,
+    name: "Fiddle Leaf Fig",
+    category: "Tropical Plants",
+    price: 54.99,
+    image: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=500"
+  },
+  {
+    id: 13,
+    name: "Echeveria",
+    category: "Succulents and Cacti",
+    price: 12.99,
+    image: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=500"
+  },
+  {
+    id: 14,
+    name: "Aloe Vera",
+    category: "Succulents and Cacti",
+    price: 15.99,
+    image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=500"
+  },
+  {
+    id: 15,
+    name: "Jade Plant",
+    category: "Succulents and Cacti",
+    price: 18.99,
+    image: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=500"
+  },
+  {
+    id: 16,
+    name: "Golden Barrel Cactus",
+    category: "Succulents and Cacti",
+    price: 21.99,
+    image: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=500"
+  },
+  {
+    id: 17,
+    name: "Haworthia",
+    category: "Succulents and Cacti",
+    price: 14.99,
+    image: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=500"
+  },
+  {
+    id: 18,
+    name: "String of Pearls",
+    category: "Succulents and Cacti",
+    price: 19.99,
+    image: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=500"
+  }
+];
+
+function ProductList() {
+  const dispatch = useDispatch();
+
+  const cartItems = useSelector(
+    (state) => state.cart.cartItems
+  );
+
+  const categories = [
+    "Air Purifying Plants",
+    "Tropical Plants",
+    "Succulents and Cacti"
+  ];
+
+  const handleAddToCart = (plant) => {
+    dispatch(addItem(plant));
+  };
+
+  return (
+    <div className="page-container">
+      <h1 className="page-title">
+        Explore Our Beautiful Houseplants 🌿
+      </h1>
+
+      <p style={{ textAlign: "center" }}>
+        Find the perfect plant to brighten your home!
+      </p>
+
+      {categories.map((category) => (
+        <section className="category-section" key={category}>
+          <h2>{category}</h2>
+
+          <div className="product-grid">
+            {plants
+              .filter((plant) => plant.category === category)
+              .map((plant) => {
+                const isAdded = cartItems.some(
+                  (item) => item.id === plant.id
+                );
+
+                return (
+                  <div className="product-card" key={plant.id}>
+                    <img
+                      src={plant.image}
+                      alt={plant.name}
+                    />
+
+                    <h3>{plant.name}</h3>
+
+                    <p className="price">
+                      ${plant.price.toFixed(2)}
+                    </p>
+
+                    <button
+                      className="add-button"
+                      onClick={() => handleAddToCart(plant)}
+                      disabled={isAdded}
+                    >
+                      {isAdded ? "Added to Cart ✓" : "Add to Cart"}
+                    </button>
+                  </div>
+                );
+              })}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export default ProductList;
