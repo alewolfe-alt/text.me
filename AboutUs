@@ -1,1 +1,38 @@
 
+import React from "react";
+
+function AboutUs() {
+  return (
+    <section className="about-section">
+      <h2>About Paradise Nursery</h2>
+
+      <p>
+        Welcome to Paradise Nursery, your destination
+        for beautiful houseplants and indoor greenery!
+      </p>
+
+      <p>
+        We believe that plants make every space more
+        welcoming, peaceful, and inspiring. Our goal
+        is to help everyone discover the joy of
+        bringing nature into their homes.
+      </p>
+
+      <p>
+        From beginner-friendly plants to unique
+        statement pieces, Paradise Nursery offers
+        a variety of houseplants to fit different
+        lifestyles and spaces.
+      </p>
+
+      <p>
+        Our mission is to make shopping for plants
+        simple, enjoyable, and accessible to everyone.
+        Thank you for growing with Paradise Nursery!
+      </p>
+    </section>
+  );
+}
+
+export default AboutUs;
+
